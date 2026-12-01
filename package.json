@@ -1,0 +1,16 @@
+{
+  "name": "weather-chat",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A conversational weather web app powered by Open-Meteo.",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test",
+    "check": "node --check server.js && node --check src/app.js && node --check src/intent.js && node --check src/reply.js && node --check src/weather-service.js && node --check src/weather-codes.js && node --check src/logger.js && node --check src/errors.js && node --check public/app.js"
+  }
+}

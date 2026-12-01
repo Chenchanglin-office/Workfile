@@ -1,0 +1,30 @@
+Weather Chat
+============
+
+Weather data
+------------
+This application retrieves weather, forecast, geocoding and air-quality data
+from Open-Meteo.
+
+  Open-Meteo: https://open-meteo.com/
+  API documentation: https://open-meteo.com/en/docs
+  Data license: CC BY 4.0
+  License text: https://creativecommons.org/licenses/by/4.0/
+
+Open-Meteo data is provided by its contributors and is licensed under the
+Creative Commons Attribution 4.0 International License (CC BY 4.0). Attribution
+is shown in the application, including on each weather card and in the footer.
+
+The free Open-Meteo API is primarily intended for non-commercial use. Commercial
+use requires compliance with Open-Meteo's terms and, where applicable, a paid
+subscription or self-hosted deployment. See:
+https://open-meteo.com/en/pricing
+
+Weather Chat is an independent project. It is not affiliated with, endorsed by,
+or sponsored by Open-Meteo. Weather data is not a substitute for official
+warnings or safety-critical advice from local meteorological authorities.
+
+Source code
+-----------
+The application source code in this directory is provided for the Weather Chat
+project. No third-party JavaScript, CSS or runtime dependencies are bundled.

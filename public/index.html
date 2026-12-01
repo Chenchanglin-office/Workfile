@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="Weather Chat：用自然语言查询实况、逐小时和未来 7 天天气，以及空气质量。数据来自 Open-Meteo。"
+    />
+    <title>Weather Chat · 和天气聊聊天</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="ambient" aria-hidden="true">
+      <span class="orb orb-one"></span>
+      <span class="orb orb-two"></span>
+      <span class="orb orb-three"></span>
+      <span class="grain"></span>
+    </div>
+
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Weather Chat 首页">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" role="presentation">
+              <circle cx="31" cy="16" r="8" class="mark-sun" />
+              <path
+                d="M12 35.5h22.2c4.3 0 7.8-3.3 7.8-7.4 0-4-3.3-7.2-7.4-7.4-.9-5.3-5.5-9.2-11-9.2-6.1 0-11 4.8-11 10.8v.3A7.3 7.3 0 0 0 5 30c0 3 2.7 5.5 7 5.5Z"
+                class="mark-cloud"
+              />
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <strong>Weather Chat</strong>
+            <small>和天气聊聊天</small>
+          </span>
+        </a>
+
+        <div class="topbar-actions">
+          <span class="service-status" id="serviceStatus" data-state="checking">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="serviceStatusText">检查服务中</span>
+          </span>
+          <button class="button button-ghost" id="openDeveloperLogs" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 4h14v16H5z" />
+              <path d="M8 8h8M8 12h8M8 16h5" />
+            </svg>
+            开发者日志
+          </button>
+        </div>
+      </header>
+
+      <main class="layout">
+        <aside class="sidebar" aria-label="使用提示">
+          <section class="side-intro">
+            <p class="eyebrow">CONVERSATIONAL WEATHER</p>
+            <h1>不用记参数，<br />直接问天气。</h1>
+            <p class="side-lead">
+              实况、逐小时、未来 7 天、空气质量与紫外线，一句中文就能查。
+            </p>
+            <ul class="feature-list">
+              <li><span>01</span>实况与体感温度</li>
+              <li><span>02</span>未来 7 天预报</li>
+              <li><span>03</span>空气质量与紫外线</li>
+            </ul>
+          </section>
+
+          <section class="context-card" id="contextCard" hidden>
+            <div class="context-head">
+              <span class="context-label">当前关注</span>
+              <button class="text-button" id="clearContext" type="button">清除</button>
+            </div>
+            <strong id="contextCity">—</strong>
+            <p id="contextHint">接着问“明天呢”就可以。</p>
+            <div class="context-chips" id="contextChips">
+              <button type="button" data-prompt="明天天气怎么样？">明天</button>
+              <button type="button" data-prompt="会下雨吗？">下雨</button>
+              <button type="button" data-prompt="空气质量怎么样？">空气</button>
+            </div>
+          </section>
+
+          <section class="quick-panel">
+            <div class="panel-heading">
+              <span>快速开始</span>
+              <span class="panel-line" aria-hidden="true"></span>
+            </div>
+            <div class="quick-list" id="quickPrompts">
+              <button type="button" data-prompt="南京市现在多少度？">
+                <span class="quick-icon">🌡️</span>
+                <span>南京市现在多少度？</span>
+              </button>
+              <button type="button" data-prompt="明天上海会下雨吗？">
+                <span class="quick-icon">🌧️</span>
+                <span>明天上海会下雨吗？</span>
+              </button>
+              <button type="button" data-prompt="未来一周北京天气">
+                <span class="quick-icon">🗓️</span>
+                <span>未来一周北京天气</span>
+              </button>
+              <button type="button" data-prompt="今天空气质量怎么样？">
+                <span class="quick-icon">🍃</span>
+                <span>今天空气质量怎么样？</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="source-panel">
+            <p class="source-title">数据来源</p>
+            <p>
+              天气与空气质量数据由
+              <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>
+              提供，遵循
+              <a
+                href="https://creativecommons.org/licenses/by/4.0/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >CC BY 4.0</a>
+              许可。
+            </p>
+            <p class="source-muted">免费接口面向非商业用途，请遵守上游服务条款。</p>
+          </section>
+        </aside>
+
+        <section class="chat-panel" aria-label="天气对话">
+          <div class="chat-scroll" id="chatScroll">
+            <div class="messages" id="messages" role="log" aria-live="polite" aria-relevant="additions">
+              <article class="message message-assistant welcome-message">
+                <div class="avatar" aria-hidden="true">☁️</div>
+                <div class="message-content">
+                  <div class="bubble">
+                    <p class="message-kicker">WEATHER CHAT</p>
+                    <h2>你好，今天想查哪里的天气？</h2>
+                    <p>
+                      直接用人话问我就好。我会把实况、穿衣建议、降雨概率和未来一周的预报整理给你。
+                    </p>
+                  </div>
+                  <div class="welcome-chips">
+                    <button type="button" data-prompt="南京市现在多少度？">南京市现在多少度？</button>
+                    <button type="button" data-prompt="明天上海会下雨吗？">明天上海会下雨吗？</button>
+                    <button type="button" data-prompt="未来一周北京天气">未来一周北京天气</button>
+                  </div>
+                  <p class="welcome-foot">不需要定位权限，只需告诉我城市名。</p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="composer-area">
+            <form class="composer" id="chatForm" autocomplete="off">
+              <label class="sr-only" for="messageInput">输入天气问题</label>
+              <textarea
+                id="messageInput"
+                name="message"
+                rows="1"
+                maxlength="500"
+                placeholder="问点什么，比如：南京市现在多少度？"
+                aria-describedby="composerHint"
+              ></textarea>
+              <button class="send-button" id="sendButton" type="submit" aria-label="发送消息">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m4 12 15-8-4.5 16-3.2-6.2L4 12Z" />
+                  <path d="m11.3 13.8 3.2-3.3" />
+                </svg>
+              </button>
+            </form>
+            <div class="composer-meta">
+              <span id="composerHint">Enter 发送 · Shift + Enter 换行</span>
+              <span class="composer-source">
+                数据：<a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>
+                · <a
+                  href="https://creativecommons.org/licenses/by/4.0/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >CC BY 4.0</a>
+              </span>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <dialog class="dev-dialog" id="developerDialog" aria-labelledby="developerTitle">
+      <div class="dev-shell">
+        <header class="dev-head">
+          <div>
+            <p class="eyebrow">LOCAL DIAGNOSTICS</p>
+            <h2 id="developerTitle">开发者日志</h2>
+            <p>仅在本机可读。出错时把这里的诊断信息发给开发人员即可。</p>
+          </div>
+          <button class="icon-button" type="button" data-close-dialog aria-label="关闭开发者日志">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m6 6 12 12M18 6 6 18" />
+            </svg>
+          </button>
+        </header>
+
+        <div class="dev-toolbar">
+          <div class="dev-path">
+            <span>日志文件</span>
+            <code id="developerLogFile">—</code>
+          </div>
+          <div class="dev-actions">
+            <button class="button button-small" id="refreshDeveloperLogs" type="button">刷新</button>
+            <button class="button button-small button-accent" id="copyDeveloperLogs" type="button">
+              复制诊断
+            </button>
+          </div>
+        </div>
+
+        <div class="dev-list" id="developerLogList">
+          <div class="dev-empty">打开面板时读取日志…</div>
+        </div>
+
+        <footer class="dev-foot">
+          <span id="developerMeta">—</span>
+          <span>日志按 UTC 日期写入 JSONL 文件</span>
+        </footer>
+      </div>
+    </dialog>
+
+    <noscript>
+      <div class="noscript">Weather Chat 需要 JavaScript 才能进行对话，请在浏览器中启用 JavaScript。</div>
+    </noscript>
+  </body>
+</html>

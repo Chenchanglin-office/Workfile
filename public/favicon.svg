@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Weather Chat">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#15334a" />
+      <stop offset="1" stop-color="#08131f" />
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe6a3" />
+      <stop offset="1" stop-color="#ffc45c" />
+    </linearGradient>
+    <linearGradient id="cloud" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4fbff" />
+      <stop offset="1" stop-color="#b7d4e6" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#sky)" />
+  <circle cx="25" cy="24" r="11" fill="url(#sun)" />
+  <path
+    d="M20 43.5h26.5a8.5 8.5 0 0 0 1.2-16.9A12 12 0 0 0 24.5 29 7.3 7.3 0 0 0 20 43.5Z"
+    fill="url(#cloud)"
+  />
+  <path
+    d="M20 43.5h26.5"
+    fill="none"
+    stroke="#7fa8c2"
+    stroke-linecap="round"
+    stroke-width="1.4"
+    opacity=".55"
+  />
+</svg>
